@@ -1,0 +1,40 @@
+.story-chapter .chapter-inner {
+  padding-inline: max(10%, env(safe-area-inset-left, 0px)) max(10%, env(safe-area-inset-right, 0px));
+  text-align: center;
+}
+
+.story-chapter .chapter-inner::before,
+.story-chapter .chapter-inner::after {
+  content: "";
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border: 1px solid var(--gold-line);
+  border-radius: 50%;
+  opacity: 0.4;
+  z-index: 0;
+}
+.story-chapter .chapter-inner::before { top: -40px; right: -50px; }
+.story-chapter .chapter-inner::after { bottom: -50px; left: -46px; }
+
+.story-motif {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+.story-motif.top { top: 4%; right: 4%; width: 15%; transform: rotate(20deg); }
+.story-motif.bottom { bottom: 5%; left: 6%; width: 17%; transform: scaleX(-1) rotate(12deg); }
+
+.story-text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.05rem, 4.8vw, 1.3rem);
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 34ch;
+  margin: 6px auto 0;
+  text-wrap: pretty;
+  position: relative;
+  z-index: 1;
+}

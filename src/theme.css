@@ -1,0 +1,30 @@
+:root {
+  /* ---- palette: warm ivory + gold, ceremonial daytime ---- */
+  --ivory: #fbf6ea;
+  --cream: #f3e7d0;
+  --paper: #fffcf5;
+  --gold: #c6a15b;
+  --gold-deep: #9c7a34;
+  --gold-line: #d9bd85;
+  --maroon: #7c2440;
+  --sage: #7c8b6f;
+  --ink: #332821;
+  --ink-soft: #6b5d4f;
+
+  /* ---- layout ---- */
+  --gutter: clamp(20px, 7vw, 32px);
+
+  /* ---- type ---- */
+  --font-display: "Cormorant Garamond", serif;
+  --font-script: "Parisienne", cursive;
+  --font-body: "Poppins", sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

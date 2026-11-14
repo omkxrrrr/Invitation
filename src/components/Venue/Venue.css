@@ -1,0 +1,60 @@
+.venue-chapter .chapter-inner {
+  text-align: center;
+  padding-inline: max(10%, env(safe-area-inset-left, 0px)) max(10%, env(safe-area-inset-right, 0px));
+}
+
+.venue-motif {
+  position: absolute;
+  top: -4%;
+  left: -8%;
+  width: 34%;
+  opacity: 0.4;
+  transform: rotate(-15deg);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.venue-name {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.6rem;
+  color: var(--maroon);
+  margin: 6px 0 4px;
+}
+
+.venue-address {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  max-width: 30ch;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+.venue-link {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px; /* comfortable thumb target */
+  margin-top: 22px;
+  padding: 12px 28px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--maroon);
+  border-radius: 2px;
+  text-decoration: none;
+  transition: background 0.25s ease;
+}
+
+.venue-link:hover { background: var(--gold-deep); }
+.venue-link:active { background: var(--gold-deep); transform: scale(0.98); }

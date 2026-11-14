@@ -1,0 +1,136 @@
+.photoshare-chapter .chapter-inner {
+  padding-inline: max(8%, env(safe-area-inset-left, 0px)) max(8%, env(safe-area-inset-right, 0px));
+  text-align: center;
+}
+
+.ps-motif {
+  position: absolute;
+  top: -3%;
+  right: -8%;
+  width: 26%;
+  opacity: 0.35;
+  transform: rotate(14deg);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.photoshare-sub {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 30ch;
+  margin: 0 auto 14px;
+}
+
+.photoshare-form {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.photoshare-form input[type="text"] {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--gold-line);
+  background: var(--paper);
+  font-family: var(--font-body);
+  font-size: 16px; /* 16px+ stops iOS Safari zooming the page on focus */
+  color: var(--ink);
+  border-radius: 2px;
+}
+
+.photoshare-filelabel {
+  width: 100%;
+  height: 120px;
+  border: 1px dashed var(--gold);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.photoshare-filelabel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photoshare-form button {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px;
+  margin-top: 4px;
+  border: none;
+  border-radius: 2px;
+  background: var(--maroon);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.photoshare-form button:disabled {
+  background: var(--gold-line);
+  cursor: not-allowed;
+}
+
+.photoshare-form button:not(:disabled):hover {
+  background: var(--gold-deep);
+}
+
+.ps-msg {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  margin: 2px 0 0;
+}
+.ps-msg.ok { color: var(--sage); }
+.ps-msg.err { color: var(--maroon); }
+
+.photoshare-wall {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  width: 100%;
+  max-width: 340px;
+  margin: 16px auto 0;
+}
+
+.wall-frame {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  overflow: hidden;
+  border: 1px solid var(--gold-line);
+}
+
+.wall-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* "Loading…" / "No photos yet" should span the whole wall, not one cell */
+.photoshare-wall .ps-msg {
+  grid-column: 1 / -1;
+}

@@ -1,0 +1,23 @@
+.app-frame {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--ivory);
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+@media (min-width: 640px) {
+  body {
+    background: var(--cream);
+  }
+
+  .app-frame {
+    margin: 24px auto;
+    min-height: calc(100svh - 48px);
+    box-shadow: 0 30px 80px rgba(124, 36, 64, 0.18);
+    border-radius: 6px;
+  }
+}

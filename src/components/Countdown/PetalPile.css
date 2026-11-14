@@ -1,0 +1,22 @@
+/* full-screen petal layer — sits over every section, never blocks touches */
+.petal-sky {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: auto;
+  max-width: 480px; /* matches .app-frame so desktop keeps the phone-width look */
+  margin: 0 auto;
+  z-index: 40;
+  pointer-events: none;
+  contain: layout paint style;
+}
+
+.petal-sky canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}

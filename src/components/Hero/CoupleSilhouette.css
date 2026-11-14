@@ -1,0 +1,17 @@
+.couple-silhouette {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.couple-silhouette .cs-fill {
+  fill: var(--gold);
+  stroke: var(--gold-deep);
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+}
+
+.couple-silhouette .cs-dupatta { opacity: 0.9; }
+.couple-silhouette .cs-heart { fill: var(--maroon); stroke: none; opacity: 0.85; }
+.couple-silhouette .cs-bud { fill: var(--sage); stroke: none; }
+.couple-silhouette .cs-ground { fill: var(--gold); opacity: 0.35; }

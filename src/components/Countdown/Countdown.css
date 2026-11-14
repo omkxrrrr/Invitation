@@ -1,0 +1,87 @@
+.countdown-chapter {
+  /* one size drives the whole clock: circle, digits and the ring of dots */
+  --cell: clamp(56px, 18vw, 84px);
+}
+
+.countdown-grid {
+  display: flex;
+  justify-content: center;
+  gap: clamp(8px, 3.2vw, 20px);
+  margin-top: 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.countdown-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--cell);
+  height: var(--cell);
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1.5px solid var(--gold);
+}
+
+.countdown-cell::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  margin: -1.5px 0 0 -1.5px;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow:
+    calc(var(--cell) * 0.56) 0 0 0 var(--gold),
+    calc(var(--cell) * 0.396) calc(var(--cell) * 0.396) 0 0 var(--gold),
+    0 calc(var(--cell) * 0.56) 0 0 var(--gold),
+    calc(var(--cell) * -0.396) calc(var(--cell) * 0.396) 0 0 var(--gold),
+    calc(var(--cell) * -0.56) 0 0 0 var(--gold),
+    calc(var(--cell) * -0.396) calc(var(--cell) * -0.396) 0 0 var(--gold),
+    0 calc(var(--cell) * -0.56) 0 0 var(--gold),
+    calc(var(--cell) * 0.396) calc(var(--cell) * -0.396) 0 0 var(--gold);
+  opacity: 0.55;
+}
+
+.countdown-num {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(var(--cell) * 0.36);
+  color: var(--maroon);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  animation: num-tick 0.4s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@keyframes num-tick {
+  from { opacity: 0; transform: translateY(-30%); }
+  to { opacity: 1; transform: none; }
+}
+
+.countdown-label {
+  font-family: var(--font-body);
+  font-size: clamp(0.6rem, 2.7vw, 0.7rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-top: 4px;
+}
+
+.petal-caption {
+  position: relative;
+  z-index: 1;
+  margin-top: 22px;
+  max-width: 28ch;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}

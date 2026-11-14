@@ -1,0 +1,50 @@
+.floral-motif {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* blossom */
+.fm-blossom .fm-petals ellipse {
+  fill: var(--gold);
+  opacity: 0.82;
+}
+.fm-blossom .fm-center {
+  fill: var(--maroon);
+  opacity: 0.9;
+}
+
+/* leaf */
+.fm-leaf-fill {
+  fill: var(--sage);
+  opacity: 0.78;
+}
+.fm-vein {
+  stroke: var(--paper);
+  stroke-width: 1.4;
+  opacity: 0.45;
+  fill: none;
+  stroke-linecap: round;
+}
+.fm-vein-thin {
+  stroke-width: 1;
+  opacity: 0.35;
+}
+
+/* berry sprig */
+.fm-stem {
+  fill: none;
+  stroke: var(--gold-deep);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+.fm-stem-thin {
+  stroke-width: 1.1;
+  opacity: 0.6;
+}
+.fm-berry-dot {
+  fill: var(--maroon);
+  opacity: 0.85;
+}

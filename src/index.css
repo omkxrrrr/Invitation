@@ -1,0 +1,37 @@
+@import "./theme.css";
+
+* { box-sizing: border-box; }
+
+html {
+  /* no `scroll-behavior: smooth` here — it fights scroll-linked animation */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+p { margin: 0; }
+
+a, button, label, input {
+  touch-action: manipulation;
+}
+
+/* visible keyboard focus (touch users never see it) */
+:focus-visible {
+  outline: 2px solid var(--maroon);
+  outline-offset: 3px;
+}

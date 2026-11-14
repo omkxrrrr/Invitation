@@ -1,0 +1,91 @@
+.chapter {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh; /* small-viewport height: stays put when the address bar hides */
+  overflow: hidden;
+  background: var(--ivory);
+}
+
+.chapter-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
+  padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px))
+    max(var(--gutter), env(safe-area-inset-right, 0px));
+  will-change: transform, opacity;
+}
+
+/* Not enough room to pin (short phone, landscape, big system text, reduced
+   motion): the chapter becomes an ordinary section that scrolls normally. */
+.chapter--flow {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.chapter--flow .chapter-inner {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: calc(48px + env(safe-area-inset-top, 0px))
+    calc(56px + env(safe-area-inset-bottom, 0px));
+  will-change: auto;
+}
+
+.chapter-eyebrow {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-script);
+  font-size: 1.6rem;
+  color: var(--gold-deep);
+  margin: 0 0 4px;
+  text-align: center;
+}
+
+.chapter-title {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.9rem, 8vw, 2.6rem);
+  line-height: 1.12;
+  color: var(--ink);
+  margin: 0 0 10px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.chapter-rule {
+  position: relative;
+  z-index: 2;
+  width: 46px;
+  height: 2px;
+  background: var(--gold);
+  margin: 14px auto;
+}
+
+.chapter-rule::before,
+.chapter-rule::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  background: var(--gold);
+  transform: translateY(-50%) rotate(45deg);
+}
+.chapter-rule::before { left: -10px; }
+.chapter-rule::after { right: -10px; }
+
+/* squat screens (landscape phones, tiny Androids): tighten the header block */
+@media (max-height: 640px) {
+  .chapter-eyebrow { font-size: 1.35rem; }
+  .chapter-title { font-size: clamp(1.6rem, 7vw, 2.1rem); margin-bottom: 4px; }
+  .chapter-rule { margin: 8px auto; }
+}
