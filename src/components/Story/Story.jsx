@@ -55,9 +55,7 @@ export default function Story() {
         <p>
           Today, the time has come to take our journey of love to a beautiful
           new level. The bond between two hearts will now be bound for{" "}
-          <b className="story-big">seven lifetimes</b>. ❤️Today, the time has
-          come to take our journey of love to a beautiful new level. The bond
-          between two hearts will now be bound for seven lifetimes.
+          <b className="story-big">seven lifetimes</b>.
         </p>
 
         <p>
