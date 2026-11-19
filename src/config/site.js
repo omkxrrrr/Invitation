@@ -10,6 +10,8 @@ function parseEvent(raw) {
   return { name, date, time, place };
 }
 
+// Hero picture: "photo" (your couple photo) or "silhouette" (the drawn one)
+
 export const BRIDE = env.VITE_BRIDE_NAME || "Bride";
 export const GROOM = env.VITE_GROOM_NAME || "Groom";
 export const OCCASION = env.VITE_OCCASION || "Wedding Ceremony";
@@ -38,8 +40,21 @@ export const VENUE_NAME = env.VITE_VENUE_NAME || "";
 export const VENUE_ADDRESS = env.VITE_VENUE_ADDRESS || "";
 export const MAPS_LINK = env.VITE_MAPS_LINK || "#";
 
+// Sub-events for an event, e.g. "Vidhi;;TBA;;Venue|Varat;;TBA" → 2 items
+function parseItems(raw) {
+  if (!raw) return [];
+  return raw
+    .split("|")
+    .map((part) => part.split(";;").map((x) => x?.trim()))
+    .filter(([title]) => title)
+    .map(([title, time, place]) => ({ title, time, place }));
+}
+
 export const EVENTS = [1, 2, 3, 4, 5, 6]
-  .map((i) => parseEvent(env[`VITE_EVENT_${i}`]))
+  .map((i) => {
+    const ev = parseEvent(env[`VITE_EVENT_${i}`]);
+    return ev && { ...ev, items: parseItems(env[`VITE_EVENT_${i}_ITEMS`]) };
+  })
   .filter(Boolean);
 
 export const PHOTO_SCRIPT_URL = env.VITE_PHOTO_SCRIPT_URL || "";

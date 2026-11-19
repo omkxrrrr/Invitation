@@ -39,3 +39,24 @@ with a small Apps Script. Takes about 5 minutes.
   (e.g. Cloudinary's free tier, or Supabase Storage) would need far
   less setup than Apps Script — happy to wire that in instead if you
   change your mind.
+
+---
+
+## Gallery photos — controlled from the Sheet
+
+The same Apps Script feeds the gallery. After you paste the new `Code.gs`,
+**deploy a new version** (Deploy → Manage deployments → pencil icon → Version:
+New version → Deploy). The `/exec` URL stays the same.
+
+The sheet gets a **Gallery** tab automatically the first time the site loads.
+Paste one image link per row in column A, under "Image URL". Google Drive share
+links work too (the file must be shared as "Anyone with the link"). Up to 6
+photos are shown. If the tab is empty, the whole Gallery section is hidden.
+Changes show up on the site on the next page load.
+
+## WhatsApp link preview
+
+Set `VITE_SITE_URL` in `.env` to the real public address of the site (for
+example `https://aarti-tejas.netlify.app`, no trailing slash), then rebuild and
+redeploy. WhatsApp caches previews for a while, so a link you already sent may
+show the old card until the cache expires; a fresh link shows the new card.

@@ -7,7 +7,8 @@
 .tl-motif-1 { top: -3%; left: -5%; width: 16%; transform: rotate(-14deg); }
 .tl-motif-2 { bottom: -2%; right: -5%; width: 17%; transform: scaleX(-1) rotate(-8deg); }
 
-.timeline-list {
+/* text-only schedule: a thin gold spine, a big day numeral per event */
+.tl-track {
   position: relative;
   z-index: 1;
   list-style: none;
@@ -17,51 +18,132 @@
   max-width: 380px;
 }
 
-.timeline-list li {
-  position: relative;
-  padding: 14px 0 14px 22px;
-  border-bottom: 1px solid var(--gold-line);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.timeline-list li:last-child { border-bottom: none; }
-
-.timeline-list li::before {
+.tl-track::before {
   content: "";
   position: absolute;
-  left: 0;
-  top: 20px;
-  width: 8px;
-  height: 8px;
-  border: 2px solid var(--gold);
+  left: calc(2% + 33px);
+  top: 26px;
+  bottom: 26px;
+  width: 1px;
+  background: var(--gold-line);
+}
+
+.tl-item {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  padding: 10px 0;
+}
+
+.tl-day {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 66px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 66px;
   border-radius: 50%;
   background: var(--ivory);
+  border: 1px solid var(--gold);
+  align-self: center;
+}
+
+.tl-num {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--maroon);
+}
+
+.tl-mon {
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: var(--gold-deep);
+  margin-top: 2px;
+}
+
+.tl-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 0;
+}
+
+.tl-kicker {
+  font-family: var(--font-script);
+  font-size: 1rem;
+  color: var(--gold-deep);
 }
 
 .tl-name {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.35rem;
-  color: var(--maroon);
+  font-size: 1.3rem;
+  color: var(--ink);
+  line-height: 1.15;
 }
 
 .tl-meta {
   font-family: var(--font-body);
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   color: var(--ink);
   letter-spacing: 0.02em;
 }
 
 .tl-place {
   font-family: var(--font-body);
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   color: var(--ink-soft);
 }
 
+
 /* squat screens: tighter rows so the whole schedule still fits one screen */
 @media (max-height: 700px) {
-  .timeline-list li { padding: 9px 0 9px 22px; }
-  .timeline-list li::before { top: 15px; }
+  .tl-item { padding: 6px 0; }
+  .tl-day { flex-basis: 56px; height: 56px; }
+  .tl-track::before { left: calc(2% + 28px); }
+}
+
+/* sub-events inside an event (Vidhi, Varat, …) — listed under the event name */
+.tl-subs {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0 0 0 12px;
+  border-left: 1px dashed var(--gold-line);
+}
+
+.tl-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  padding: 3px 0;
+}
+
+.tl-sub-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.tl-sub-time {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: var(--maroon);
+}
+
+.tl-sub-place {
+  flex-basis: 100%;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  color: var(--ink-soft);
 }

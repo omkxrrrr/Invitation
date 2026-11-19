@@ -12,30 +12,17 @@
 
 .gallery-frame {
   aspect-ratio: 0.8 / 1;
-  border: 1px dashed var(--gold);
+  border: 1px solid var(--gold-line);
   background: var(--paper);
-  display: flex;
-  align-items: center;
-  justify-content: center;
   border-radius: 3px;
+  overflow: hidden;
 }
 
-.gallery-frame span {
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  color: var(--ink-soft);
-  letter-spacing: 0.04em;
-}
-
-.gallery-hint {
-  position: relative;
-  z-index: 1;
-  margin-top: 14px;
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  text-align: center;
-  color: var(--ink-soft);
-  opacity: 0.6;
+.gallery-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .gallery-motif {
@@ -47,4 +34,8 @@
   transform: scaleX(-1) rotate(-10deg);
   z-index: 0;
   pointer-events: none;
+}
+
+.gallery-frame {
+  cursor: zoom-in;
 }

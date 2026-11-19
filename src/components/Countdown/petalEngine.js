@@ -303,30 +303,6 @@ export function drawScene(ctx, scene, sprites, view) {
     ctx.drawImage(img, -half, -half, half * 2, half * 2);
   };
 
-  // outlines for the petals still to come — one tidy row along the ground,
-  // each slot gets covered as the real petals land on top of it
-  const ghostVis =
-    smooth(spawnA, a + 0.1 * vh, scroll) *
-    (1 - smooth(b - 0.35 * vh, b + 0.25 * vh, scroll)) *
-    vis;
-  const ghosts = scene.total - scene.filled;
-  if (ghostVis > 0.01 && ghosts > 0) {
-    const gs = scene.size * 0.62;
-    const x0 = gs;
-    const step = (W - gs * 2) / Math.max(1, ghosts - 1);
-    for (let g = 0; g < ghosts; g++) {
-      const p = scene.petals[scene.filled + g];
-      place(
-        sprites.ghost,
-        gs,
-        ghosts === 1 ? W / 2 : x0 + g * step,
-        ground - gs * 0.55,
-        p.restRot * 0.35,
-        0.8,
-        0.55 * ghostVis
-      );
-    }
-  }
 
   // the fallen petals
   const span = Math.max(1, scene.filled - 1);

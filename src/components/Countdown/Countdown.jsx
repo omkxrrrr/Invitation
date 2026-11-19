@@ -61,8 +61,7 @@ export default function Countdown() {
       </div>
 
       <p className="petal-caption">
-        {Math.round(progress)}% of the wait is behind us — keep scrolling and
-        watch the petals fall
+        {Math.round(progress)}% of the wait is behind us
       </p>
     </Chapter>
   );

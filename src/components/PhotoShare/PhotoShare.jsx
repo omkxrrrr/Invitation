@@ -4,6 +4,8 @@ import Particles from "../../lib/Particles";
 import FloralMotif from "../../lib/FloralMotif";
 import "./PhotoShare.css";
 import { PHOTO_SCRIPT_URL } from "../../config/site";
+import { toDirectImageUrl } from "../../config/siteData";
+import { useImageViewer } from "../../lib/ImageViewer";
 
 // Deploy apps-script/Code.gs (see apps-script/SETUP.md), then paste the
 // resulting Web App URL into VITE_PHOTO_SCRIPT_URL in .env
@@ -52,6 +54,7 @@ export default function PhotoShare() {
     () => Boolean(SCRIPT_URL)
   );
   const fileInput = useRef(null);
+  const viewer = useImageViewer();
 
   const loadPhotos = () => {
     if (!SCRIPT_URL) {
@@ -133,11 +136,7 @@ export default function PhotoShare() {
       <Particles count={6} />
       <div className="ps-motif"><FloralMotif variant="blossom" /></div>
       <p className="chapter-eyebrow">Share the moment</p>
-      <h2 className="chapter-title">Add your photos</h2>
       <div className="chapter-rule" />
-      <p className="photoshare-sub">
-        Snapped something on the day? Drop it here so every guest can see it too.
-      </p>
 
       <form className="photoshare-form" onSubmit={onSubmit}>
         <input
@@ -148,7 +147,14 @@ export default function PhotoShare() {
         />
         <label className="photoshare-filelabel">
           {preview ? (
-            <img src={preview} alt="Selected preview" />
+            <img
+              src={preview}
+              alt="Selected preview"
+              onClick={(e) => {
+                e.preventDefault(); // don't open the file picker
+                viewer.open(preview, { uploader: name, date: new Date() });
+              }}
+            />
           ) : (
             <span>Choose a photo</span>
           )}
@@ -176,12 +182,30 @@ export default function PhotoShare() {
         {!loadingPhotos && photos.length === 0 && (
           <p className="ps-msg">No photos yet — be the first to add one.</p>
         )}
-        {photos.slice(0, 9).map((p, i) => (
-          <div className="wall-frame" key={i}>
-            <img src={p.url} alt={p.name || "Guest photo"} loading="lazy" />
+        {photos.map((p, i) => (
+          <div
+            className="wall-frame"
+            key={i}
+            onClick={() =>
+              viewer.open(toDirectImageUrl(p.url), {
+                uploader: p.name,
+                date: p.timestamp,
+              })
+            }
+          >
+            <img
+              src={toDirectImageUrl(p.url)}
+              alt={p.name || "Guest photo"}
+              loading="lazy"
+              // hide a frame whose image can't be shown instead of a broken box
+              onError={(e) => {
+                e.currentTarget.parentElement.style.display = "none";
+              }}
+            />
           </div>
         ))}
       </div>
+      {viewer.node}
     </Chapter>
   );
 }

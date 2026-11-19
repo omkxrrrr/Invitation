@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import "./Hero.css";
 import Particles from "../../lib/Particles";
+import couple from "../../assets/couple.webp";
 import CoupleSilhouette from "./CoupleSilhouette";
 import FloralMotif from "../../lib/FloralMotif";
 import { BRIDE, GROOM, OCCASION, DATE_LABEL } from "../../config/site";
@@ -68,7 +69,7 @@ export default function Hero() {
           <Particles count={9} />
 
           <div className="mandap-content">
-            <p className="hero-eyebrow">Together with our families</p>
+            <p className="hero-eyebrow">Together with our families, we invite you to our wedding</p>
             <h1>
               <span className="name">{BRIDE}</span>
               <span className="amp">&amp;</span>
@@ -111,7 +112,10 @@ export default function Hero() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.05, duration: 0.7 }}
       >
-        <CoupleSilhouette />
+        {/* The couple photo is shown. To use the silhouette instead, comment out
+            the <img> line and uncomment <CoupleSilhouette />. */}
+        <img className="hero-couple" src={couple} alt="Aarti and Tejas" />
+        {/* <CoupleSilhouette /> */}
       </motion.div>
 
       <motion.div

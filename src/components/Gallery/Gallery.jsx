@@ -1,13 +1,19 @@
 import Chapter from "../../lib/Chapter";
 import Particles from "../../lib/Particles";
 import FloralMotif from "../../lib/FloralMotif";
+import { useImageViewer } from "../../lib/ImageViewer";
 import "./Gallery.css";
 
-// EDIT ME — import your real photos and replace the src values below, e.g.
-// import photo1 from "../../assets/gallery/1.jpg";
-const PLACEHOLDER_COUNT = 6;
+// how many photos from the sheet to show (2 rows of 3 matches the layout)
+const GALLERY_LIMIT = 6;
 
-export default function Gallery() {
+// Photos are added in the Google Sheet ("Gallery" tab). If there are none,
+// the whole section stays hidden.
+export default function Gallery({ photos: allPhotos = [] }) {
+  const viewer = useImageViewer();
+  const photos = allPhotos.slice(0, GALLERY_LIMIT);
+  if (!photos.length) return null;
+
   return (
     <Chapter id="gallery" exit="left" className="gallery-chapter">
       <Particles count={7} />
@@ -17,13 +23,27 @@ export default function Gallery() {
       <div className="chapter-rule" />
 
       <div className="gallery-grid">
-        {Array.from({ length: PLACEHOLDER_COUNT }).map((_, i) => (
-          <div className="gallery-frame" key={i}>
-            <span>Photo {i + 1}</span>
+        {photos.map((url, i) => (
+          <div
+            className="gallery-frame"
+            key={`${url}-${i}`}
+            onClick={() =>
+              viewer.open(url, { uploader: "gallery", date: new Date() })
+            }
+          >
+            <img
+              src={url}
+              alt=""
+              loading="lazy"
+              // a link that can't be shown hides its frame instead of leaving a broken box
+              onError={(e) => {
+                e.currentTarget.parentElement.style.display = "none";
+              }}
+            />
           </div>
         ))}
       </div>
-      <p className="gallery-hint">Swap these frames for your own photos in Gallery.jsx</p>
+      {viewer.node}
     </Chapter>
   );
 }
