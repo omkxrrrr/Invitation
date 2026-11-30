@@ -7,6 +7,14 @@ import CoupleSilhouette from "./CoupleSilhouette";
 import FloralMotif from "../../lib/FloralMotif";
 import { BRIDE, GROOM, OCCASION, DATE_LABEL } from "../../config/site";
 
+// /groom puts the groom first, /bride puts the bride first.
+// Any other address keeps the default order (bride first).
+function nameOrder() {
+  const path = window.location.pathname.replace(/\/+$/, "").toLowerCase();
+  if (path === "/groom") return [GROOM, BRIDE];
+  return [BRIDE, GROOM];
+}
+
 function makeStars() {
   const createStars = (count, size) =>
     Array.from({ length: count }).map(() => ({
@@ -38,6 +46,7 @@ const FLORALS = [
 
 export default function Hero() {
   const [stars] = useState(makeStars);
+  const [firstName, secondName] = nameOrder();
 
   return (
     <section className="hero">
@@ -70,10 +79,10 @@ export default function Hero() {
 
           <div className="mandap-content">
             <p className="hero-eyebrow">Together with our families, we invite you to our wedding</p>
-            <h1>
-              <span className="name">{BRIDE}</span>
+             <h1>
+              <span className="name">{firstName}</span>
               <span className="amp">&amp;</span>
-              <span className="name">{GROOM}</span>
+              <span className="name">{secondName}</span>
             </h1>
             <p className="hero-occasion">{OCCASION}</p>
           </div>
