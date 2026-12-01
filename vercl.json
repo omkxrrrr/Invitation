@@ -1,5 +1,6 @@
 {
   "rewrites": [
-    { "source": "/(groom|bride)/?", "destination": "/" }
+    { "source": "/groom", "destination": "/index.html" },
+    { "source": "/bride", "destination": "/index.html" }
   ]
 }
